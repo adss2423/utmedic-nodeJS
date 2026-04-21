@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor y BD | UTMedic</title>
+    <link rel="icon" href="/img/logo_utmedic.jpeg" type="image/jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/estilos.css">
+    <style>
+        .metric-card { transition: transform 0.3s ease; }
+        .metric-card:hover { transform: translateY(-5px); }
+        .pulse-indicator {
+            display: inline-block; width: 12px; height: 12px;
+            background-color: #10b981; border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-green 1.5s infinite;
+        }
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo_utmedic.jpeg" alt="Logo UTMedic" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+            UTMedic
+        </div>
+        
+        <div class="sidebar-nav" id="sidebar-nav">
+            <a href="/menu_principal.html" class="sidebar-link"><i class="fas fa-home"></i> Inicio</a>
+            <a href="/admin_dashboard.html" class="sidebar-link"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="/gestion_usuarios.html" class="sidebar-link"><i class="fas fa-users"></i> Pacientes</a>
+            <a href="/gestion_personal_salud.html" class="sidebar-link"><i class="fas fa-user-md"></i> Personal de Salud</a>
+            <a href="/admin_servidor.html" class="sidebar-link active"><i class="fas fa-server"></i> Servidor / BD</a>
+        </div>
+
+        <div class="sidebar-footer" id="sidebar-footer" style="padding: 0 15px 15px 15px;">
+            <div class="dropup w-100 mt-2">
+                <button class="btn w-100 d-flex justify-content-between align-items-center shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgba(255,255,255,0.9); border: none; padding: 12px 15px; border-radius: 12px; color: #334155; font-weight: 600;">
+                    <span><i class="fas fa-bars me-2"></i> Menú</span>
+                    <i class="fas fa-chevron-up" style="font-size: 0.8rem; opacity: 0.7;"></i>
+                </button>
+                <ul class="dropdown-menu w-100 shadow border-0 mb-2" style="border-radius: 12px; overflow: hidden;">
+                    <li>
+                        <button class="dropdown-item py-2 fw-medium d-flex align-items-center" id="btn-dark-mode">
+                            <i class="fas fa-moon me-3 text-secondary" style="width: 20px; text-align: center;"></i> <span id="text-dark-mode">Modo Oscuro</span>
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item py-2 fw-bold text-danger d-flex align-items-center" href="/api/logout">
+                            <i class="fas fa-sign-out-alt me-3" style="width: 20px; text-align: center;"></i> Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="topbar">
+            <h2 class="page-title">Estado del Sistema</h2>
+            <div class="user-info">
+                <button class="btn btn-outline-secondary btn-sm me-3 rounded-pill fw-bold" id="btn-actualizar">
+                    <i class="fas fa-sync-alt me-1"></i> Actualizar
+                </button>
+                <div class="text-end d-none d-sm-block">
+                    <div class="fw-bold text-dark" id="topbar-nombre">Cargando...</div>
+                    <div class="text-muted small">Administrador Maestro</div>
+                </div>
+                <div class="user-icon"><i class="fas fa-shield-alt"></i></div>
+            </div>
+        </div>
+
+        <h5 class="fw-bold mb-3 text-secondary mt-2"><i class="fas fa-database me-2"></i> Base de Datos MySQL</h5>
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="widget metric-card bg-white shadow-sm border-0 p-4 rounded-4 h-100 d-flex align-items-center">
+                    <div class="bg-success bg-opacity-10 p-4 rounded-circle me-4">
+                        <i class="fas fa-link fs-2 text-success"></i>
+                    </div>
+                    <div>
+                        <p class="text-muted small fw-bold text-uppercase mb-1">Estado de Conexión</p>
+                        <h4 class="fw-bold text-dark mb-0 d-flex align-items-center" id="db-estado">
+                            <i class="fas fa-spinner fa-spin me-2 fs-5"></i> Verificando...
+                        </h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="widget metric-card bg-white shadow-sm border-0 p-4 rounded-4 h-100 d-flex align-items-center">
+                    <div class="bg-primary bg-opacity-10 p-4 rounded-circle me-4">
+                        <i class="fas fa-code-branch fs-2 text-primary"></i>
+                    </div>
+                    <div>
+                        <p class="text-muted small fw-bold text-uppercase mb-1">Versión del Motor</p>
+                        <h4 class="fw-bold text-dark mb-0" id="db-version">...</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="fw-bold mb-3 text-secondary"><i class="fas fa-server me-2"></i> Servidor Node.js</h5>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="widget metric-card bg-white shadow-sm border-0 p-4 text-center rounded-4 h-100">
+                    <div class="mb-3"><i class="fas fa-clock fs-1 text-warning"></i></div>
+                    <h4 class="fw-bold text-dark mb-0" id="server-uptime">...</h4>
+                    <p class="text-muted small fw-medium text-uppercase mt-2 mb-0">Tiempo Activo (Uptime)</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="widget metric-card bg-white shadow-sm border-0 p-4 text-center rounded-4 h-100">
+                    <div class="mb-3"><i class="fas fa-memory fs-1" style="color: #9333ea;"></i></div>
+                    <h4 class="fw-bold text-dark mb-0" id="server-ram">...</h4>
+                    <p class="text-muted small fw-medium text-uppercase mt-2 mb-0">Memoria RAM en uso</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="widget metric-card bg-white shadow-sm border-0 p-4 text-center rounded-4 h-100">
+                    <div class="mb-3"><i class="fab fa-node-js fs-1" style="color: #10b981;"></i></div>
+                    <h4 class="fw-bold text-dark mb-0" id="server-node">...</h4>
+                    <p class="text-muted small fw-medium text-uppercase mt-2 mb-0">Versión de Node</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="widget metric-card bg-white shadow-sm border-0 p-

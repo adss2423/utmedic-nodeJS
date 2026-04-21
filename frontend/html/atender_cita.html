@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atender Citas | UTMedic</title>
+    <link rel="icon" href="/img/logo_utmedic.jpeg" type="image/jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/estilos.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <style>
+        /* Estilos adicionales para las nuevas tarjetas */
+        .patient-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .patient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.15) !important;
+        }
+        .text-truncate-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2; 
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo_utmedic.jpeg" alt="Logo UTMedic" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+            UTMedic
+        </div>
+        
+        <div class="sidebar-nav" id="sidebar-nav">
+            </div>
+
+        <div class="sidebar-footer" id="sidebar-footer" style="padding: 0 15px 15px 15px;">
+            <div class="dropup w-100 mt-2">
+                <button class="btn w-100 d-flex justify-content-between align-items-center shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgba(255,255,255,0.9); border: none; padding: 12px 15px; border-radius: 12px; color: #334155; font-weight: 600;">
+                    <span><i class="fas fa-bars me-2"></i> Menú</span>
+                    <i class="fas fa-chevron-up" style="font-size: 0.8rem; opacity: 0.7;"></i>
+                </button>
+                <ul class="dropdown-menu w-100 shadow border-0 mb-2" style="border-radius: 12px; overflow: hidden;">
+                    <li>
+                        <button class="dropdown-item py-2 fw-medium d-flex align-items-center" id="btn-dark-mode">
+                            <i class="fas fa-moon me-3 text-secondary" style="width: 20px; text-align: center;"></i> 
+                            <span id="text-dark-mode">Modo Oscuro</span>
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item py-2 fw-bold text-danger d-flex align-items-center" href="/api/logout">
+                            <i class="fas fa-sign-out-alt me-3" style="width: 20px; text-align: center;"></i> Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="topbar">
+            <div class="page-title">
+                <h4 class="fw-bold mb-0">Citas Programadas</h4>
+                <p class="text-muted small mb-0">Listado de pacientes en espera</p>
+            </div>
+
+            <div class="user-info">
+                <i class="fas fa-bell text-muted fs-4 me-3"></i>
+                <div class="text-end d-none d-sm-block">
+                    <div class="fw-bold text-dark" id="topbar-nombre">Cargando...</div>
+                    <div class="text-muted small" id="topbar-rol">...</div>
+                </div>
+                <div class="user-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="alerta-mensaje"></div>
+
+        <div class="widget mb-4 shadow-sm border-0 p-3">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-search me-1"></i> Buscar Paciente</label>
+                    <input type="text" class="form-control bg-light border-0" id="filtro-texto" placeholder="Buscar por nombre, apellidos o matrícula...">
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-calendar-day me-1"></i> Filtrar por Fecha</label>
+                    <div class="input-group">
+                        <select class="form-select bg-light border-0" id="filtro-fecha-rapida" style="min-width: 160px; max-width: 180px;">
+                            <option value="todos" selected>Todos los días</option>
+                            <option value="hoy">Solo Hoy</option>
+                            <option value="manana">Mañana</option>
+                            <option value="especifica">Otro día...</option>
+                        </select>
+                        <input type="text" class="form-control bg-light border-0 d-none" id="filtro-fecha-especifica" placeholder="Seleccionar fecha...">
+                    </div>
+                </div>
+                <div class="col-md-2 text-end">
+                    <button class="btn btn-outline-secondary w-100" id="btn-limpiar-filtros">
+                        <i class="fas fa-eraser me-1"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4" id="contenedor-pacientes">
+            <div class="col-12 text-center text-muted py-5">
+                <i class="fas fa-spinner fa-spin fs-1 mb-3"></i><br>Cargando pacientes...
+            </div>
+        </div>
+
+    </div>
+
+    <div id="contenedor-modales"></div>
+    <div id="contenedor-modales-atencion"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+    <script src="/js/dark_mode.js"></script>
+    <script src="/js/atender_cita.js"></script>
+</body>
+</html>

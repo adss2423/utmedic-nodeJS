@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Citas | UTMedic</title>
+    <link rel="icon" href="/img/logo_utmedic.jpeg" type="image/jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo_utmedic.jpeg" alt="Logo UTMedic" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+            UTMedic
+        </div>
+        
+        <div class="sidebar-nav" id="sidebar-nav">
+            <a href="/menu_principal.html" class="sidebar-link"><i class="fas fa-home"></i> Inicio</a>
+            <a href="/agendar_cita.html" class="sidebar-link active"><i class="fas fa-calendar-plus"></i> Nueva Cita</a>
+            <a href="/historial_citas.html" class="sidebar-link"><i class="fas fa-clock"></i> Historial Citas</a>
+            <a href="/informativo.html" class="sidebar-link"><i class="fas fa-heartbeat"></i> Salud Pública</a>
+        </div>
+
+        <div class="sidebar-footer" id="sidebar-footer" style="padding: 0 15px 15px 15px;">
+            <div class="dropup w-100 mt-2">
+                <button class="btn w-100 d-flex justify-content-between align-items-center shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgba(255,255,255,0.9); border: none; padding: 12px 15px; border-radius: 12px; color: #334155; font-weight: 600;">
+                    <span><i class="fas fa-bars me-2"></i> Menú</span>
+                    <i class="fas fa-chevron-up" style="font-size: 0.8rem; opacity: 0.7;"></i>
+                </button>
+                <ul class="dropdown-menu w-100 shadow border-0 mb-2" style="border-radius: 12px; overflow: hidden;">
+                    <li>
+                        <button class="dropdown-item py-2 fw-medium d-flex align-items-center" id="btn-dark-mode">
+                            <i class="fas fa-moon me-3 text-secondary" style="width: 20px; text-align: center;"></i> 
+                            <span id="text-dark-mode">Modo Oscuro</span>
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item py-2 fw-bold text-danger d-flex align-items-center" href="/api/logout">
+                            <i class="fas fa-sign-out-alt me-3" style="width: 20px; text-align: center;"></i> Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="topbar">
+            <h2 class="page-title">Historial de Citas</h2>
+            <div class="user-info">
+                <div class="text-end d-none d-sm-block">
+                    <div class="fw-bold text-dark" id="topbar-nombre">Cargando...</div>
+                    <div class="text-muted small">Paciente</div>
+                </div>
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="alerta-mensaje"></div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="widget">
+                    
+                    <div class="d-flex align-items-center mb-4 pb-3" style="border-bottom: 2px solid #f1f5f9;">
+                        <i class="fas fa-file-medical-alt fs-3 text-secondary me-3"></i>
+                        <div>
+                            <h4 class="mb-0 fw-bold" style="color: #1e293b;">Tus Consultas</h4>
+                            <p class="text-muted mb-0 small">Revisa el seguimiento y estatus de tus atenciones médicas.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        
+                        <div class="widget mb-4 shadow-sm border-0">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold text-dark m-0">
+                                    <i class="fas fa-filter me-2 text-primary"></i> Filtrar Historial
+                                </h5>
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" id="btn-limpiar-filtros">
+                                    <i class="fas fa-eraser me-1"></i> Limpiar
+                                </button>
+                            </div>
+
+                            <form id="form-filtros" class="row g-3">
+                                
+                                <div class="col-12 mb-2">
+                                    <label class="form-label small fw-bold text-muted"><i class="fas fa-search me-1"></i> Buscar en el Historial:</label>
+                                    <input type="text" class="form-control border-0 bg-light py-2" id="filtro-texto" placeholder="Buscar por nombre de médico, motivo, notas o estado...">
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold text-muted">Desde:</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fas fa-calendar-alt text-primary"></i></span>
+                                        <input type="date" class="form-control border-0 bg-light" id="filtro-fecha-desde">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold text-muted">Hasta:</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fas fa-calendar-alt text-primary"></i></span>
+                                        <input type="date" class="form-control border-0 bg-light" id="filtro-fecha-hasta">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold text-muted">Especialidad:</label>
+                                    <select class="form-select border-0 bg-light" id="filtro-especialidad">
+                                        <option value="" selected>Todas</option>
+                                        <option value="Médico General">Médico General</option>
+                                        <option value="Nutriólogo">Nutriólogo</option>
+                                        <option value="Psicólogo">Psicólogo</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold text-muted">Estado:</label>
+                                    <select class="form-select border-0 bg-light" id="filtro-estado">
+                                        <option value="" selected>Todos</option>
+                                        <option value="Programada">Programada</option>
+                                        <option value="Atendida">Atendida</option>
+                                        <option value="Cancelada">Cancelada</option>
+                                    </select>
+                                </div>
+
+                            </form>
+
+                            <hr class="mt-4 mb-2 text-muted" style="opacity: 0.15;">
+                        </div>
+                        
+                        <table class="table table-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Fecha y Hora</th>
+                                    <th>Especialista</th>
+                                    <th>Motivo</th>
+                                    <th>Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-citas">
+                                <tr><td colspan="5" class="text-center py-4">Cargando citas...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="modal fade" id="modalCancelarCita" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                <div class="modal-header bg-danger text-white border-0 p-4">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-exclamation-triangle me-2"></i> Cancelar Cita Médica</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted fw-medium mb-3">¿Estás seguro de que deseas cancelar esta cita? Por favor, indícanos el motivo:</p>
+                    <textarea id="motivo-cancelacion-input" class="form-control rounded-4 bg-light border-0 p-3 shadow-none" rows="3" placeholder="Ej: Me surgió un imprevisto personal o familiar..." required></textarea>
+                </div>
+                <div class="modal-footer border-0 bg-light p-3 justify-content-end gap-2">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4 fw-bold" data-bs-dismiss="modal">Mantener Cita</button>
+                    <button type="button" class="btn btn-danger rounded-pill px-4 fw-bold" onclick="procesarCancelacionCita()">Confirmar Cancelación</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/js/dark_mode.js"></script>
+    <script src="/js/historial_citas.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

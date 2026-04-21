@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | UTMedic</title>
+    <link rel="icon" href="/img/logo_utmedic.jpeg" type="image/jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo_utmedic.jpeg" alt="Logo UTMedic" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+            UTMedic
+        </div>
+        
+        <div class="sidebar-nav" id="sidebar-nav">
+            <a href="/menu_principal.html" class="sidebar-link"><i class="fas fa-home"></i> Inicio</a>
+        </div>
+
+        <div class="sidebar-footer" id="sidebar-footer" style="padding: 0 15px 15px 15px;">
+            <div class="dropup w-100 mt-2">
+                <button class="btn w-100 d-flex justify-content-between align-items-center shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgba(255,255,255,0.9); border: none; padding: 12px 15px; border-radius: 12px; color: #334155; font-weight: 600;">
+                    <span><i class="fas fa-bars me-2"></i> Menú</span>
+                    <i class="fas fa-chevron-up" style="font-size: 0.8rem; opacity: 0.7;"></i>
+                </button>
+                <ul class="dropdown-menu w-100 shadow border-0 mb-2" style="border-radius: 12px; overflow: hidden;">
+                    <li>
+                        <button class="dropdown-item py-2 fw-medium d-flex align-items-center" id="btn-dark-mode">
+                            <i class="fas fa-moon me-3 text-secondary" style="width: 20px; text-align: center;"></i> 
+                            <span id="text-dark-mode">Modo Oscuro</span>
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item py-2 fw-bold text-danger d-flex align-items-center" href="/api/logout">
+                            <i class="fas fa-sign-out-alt me-3" style="width: 20px; text-align: center;"></i> Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="topbar">
+            <h2 class="page-title">Mi Perfil Clínico</h2>
+            <div class="user-info">
+                <div class="text-end d-none d-sm-block">
+                    <div class="fw-bold text-dark" id="topbar-nombre">Cargando...</div>
+                    <div class="text-muted small" id="topbar-rol">...</div>
+                </div>
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="alerta-mensaje"></div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="widget">
+                    
+                    <div class="d-flex align-items-center mb-4 pb-3" style="border-bottom: 2px solid #f1f5f9;">
+                        <i class="fas fa-user-edit fs-3 text-secondary me-3"></i>
+                        <div>
+                            <h4 class="mb-0 fw-bold" style="color: #1e293b;">Editar Información</h4>
+                            <p class="text-muted mb-0 small">Actualiza tus datos académicos y clínicos.</p>
+                        </div>
+                    </div>
+
+                    <form id="form-perfil">
+                        
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Matrícula</label>
+                                <input type="text" class="form-control" name="matricula" id="matricula" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Carrera / Programa Educativo</label>
+                                <select class="form-select" name="carrera" id="carrera" required>
+                                    <option value="">Seleccione su carrera...</option>
+                                    <option value="Enfermería">Enfermería</option>
+                                    <option value="Cinematografía">Cinematografía</option>
+                                    <option value="Electromovilidad">Electromovilidad</option>
+                                    <option value="Asesor Financiero">Asesor Financiero</option>
+                                    <option value="Tecnologías de la Información">Tecnologías de la Información</option>
+                                    <option value="Mecatrónica">Mecatrónica</option>
+                                    <option value="Mantenimiento Industrial">Mantenimiento Industrial</option>
+                                    <option value="Gastronomía">Gastronomía</option>
+                                    <option value="Energía y Desarrollo Sostenible">Energía y Desarrollo Sostenible</option>
+                                    <option value="Diseño textil y moda">Diseño textil y moda</option>
+                                    <option value="Biotecnología">Biotecnología</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" class="form-control" name="nombre" id="nombre" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Apellido Paterno</label>
+                                <input type="text" class="form-control" name="apellido_paterno" id="apellido_paterno" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Apellido Materno</label>
+                                <input type="text" class="form-control" name="apellido_materno" id="apellido_materno" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Teléfono</label>
+                                <input type="text" class="form-control" name="telefono" id="telefono" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Correo Institucional</label>
+                                <input type="email" class="form-control" name="correo" id="correo" placeholder="ejemplo@utmedic.edu.mx">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-danger">Contacto de Emergencia</label>
+                                <input type="text" class="form-control" name="contactoEmergencia" id="contactoEmergencia" required>
+                            </div>
+                        </div>
+
+                        <div class="section-title mt-4">Fotografía de Perfil</div>
+                        
+                        <div class="d-flex align-items-center gap-4 mb-3">
+                            <div>
+                                <img src="/img/default_avatar.png" alt="Foto Actual" class="current-photo" id="img-perfil">
+                            </div>
+                            <div class="flex-grow-1">
+                                <input type="hidden" name="ruta_foto_actual" id="ruta_foto_actual">
+                                <label class="form-label">Cambiar Foto (Opcional)</label>
+                                <input type="file" class="form-control" name="foto" id="foto" accept="image/*">
+                                <div class="form-text mt-2">Formatos permitidos: JPG, PNG. Tamaño máximo recomendado: 2MB.</div>
+                            </div>
+                        </div>
+
+                        <div class="section-title mt-4">Datos Clínicos Relevantes</div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Peso (kg)</label>
+                                <input type="number" step="0.1" class="form-control" name="peso" id="peso" placeholder="Ej: 70.5">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Estatura (m)</label>
+                                <input type="number" step="0.01" class="form-control" name="estatura" id="estatura" placeholder="Ej: 1.75">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">IMC Calculado</label>
+                                <input type="text" class="form-control bg-light fw-bold text-info" id="imc" readonly placeholder="Se calcula solo">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Alergias</label>
+                            <input type="text" class="form-control" name="alergias" id="alergias" placeholder="Ej: Penicilina, Nueces...">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Padecimientos Crónicos</label>
+                            <textarea class="form-control" name="padecimientos" id="padecimientos" rows="3" placeholder="Ej: Asma, Diabetes..."></textarea>
+                        </div>
+                        
+                        <div class="text-end mt-4 pt-3" style="border-top: 2px solid #f1f5f9;">
+                            <button type="button" class="btn btn-light me-2 fw-bold" onclick="window.location.href='/menu_principal.html'">Cancelar</button>
+                            <button type="submit" class="btn btn-guardar">Guardar Cambios</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/js/dark_mode.js"></script>
+    <script src="/js/perfil.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

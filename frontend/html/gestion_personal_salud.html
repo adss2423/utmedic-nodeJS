@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Personal | UTMedic</title>
+    <link rel="icon" href="/img/logo_utmedic.jpeg" type="image/jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo_utmedic.jpeg" alt="Logo UTMedic" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+            UTMedic
+        </div>
+        
+        <div class="sidebar-nav" id="sidebar-nav">
+            <a href="/menu_principal.html" class="sidebar-link"><i class="fas fa-home"></i> Inicio</a>
+            <a href="/admin_dashboard.html" class="sidebar-link"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="/gestion_usuarios.html" class="sidebar-link"><i class="fas fa-users"></i> Pacientes</a>
+            <a href="/gestion_personal_salud.html" class="sidebar-link active"><i class="fas fa-user-md"></i> Personal de Salud</a>
+            <a href="/admin_servidor.html" class="sidebar-link"><i class="fas fa-server"></i> Servidor / BD</a>
+            <a href="/informativo.html" class="sidebar-link"><i class="fas fa-heartbeat"></i> Salud Pública</a>
+        </div>
+
+        <div class="sidebar-footer" id="sidebar-footer" style="padding: 0 15px 15px 15px;">
+            <div class="dropup w-100 mt-2">
+                <button class="btn w-100 d-flex justify-content-between align-items-center shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgba(255,255,255,0.9); border: none; padding: 12px 15px; border-radius: 12px; color: #334155; font-weight: 600;">
+                    <span><i class="fas fa-bars me-2"></i> Menú</span>
+                    <i class="fas fa-chevron-up" style="font-size: 0.8rem; opacity: 0.7;"></i>
+                </button>
+                <ul class="dropdown-menu w-100 shadow border-0 mb-2" style="border-radius: 12px; overflow: hidden;">
+                    <li>
+                        <button class="dropdown-item py-2 fw-medium d-flex align-items-center" id="btn-dark-mode">
+                            <i class="fas fa-moon me-3 text-secondary" style="width: 20px; text-align: center;"></i> <span id="text-dark-mode">Modo Oscuro</span>
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item py-2 fw-bold text-danger d-flex align-items-center" href="/api/logout">
+                            <i class="fas fa-sign-out-alt me-3" style="width: 20px; text-align: center;"></i> Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="topbar">
+            <h2 class="page-title">Personal de Salud y Admins</h2>
+            <div class="user-info">
+                <div class="text-end d-none d-sm-block">
+                    <div class="fw-bold text-dark" id="topbar-nombre">Cargando...</div>
+                    <div class="text-muted small">Administrador</div>
+                </div>
+                <div class="user-icon"><i class="fas fa-user-shield"></i></div>
+            </div>
+        </div>
+
+        <div id="alerta-mensaje"></div>
+
+        <div class="widget">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-3" style="border-bottom: 2px solid #f1f5f9;">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-hospital-user fs-3 text-secondary me-3"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold" style="color: #1e293b;">Equipo Médico</h4>
+                        <p class="text-muted mb-0 small">Controla los perfiles y accesos del personal.</p>
+                    </div>
+                </div>
+                <button class="btn btn-nuevo" data-bs-toggle="modal" data-bs-target="#modalCrear">
+                    <i class="fas fa-plus me-2"></i> Nuevo Personal
+                </button>
+            </div>
+
+            <div class="row g-3 mb-4 align-items-end bg-light p-3 rounded-4 border border-white shadow-sm">
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-search me-1"></i> Buscar Personal</label>
+                    <input type="text" class="form-control border-0 shadow-sm" id="filtro-texto" placeholder="Buscar por nombre, matrícula, usuario o correo...">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-filter me-1"></i> Filtrar por Rol</label>
+                    <select class="form-select border-0 shadow-sm" id="filtro-rol">
+                        <option value="todos" selected>Todos los roles</option>
+                        <option value="medico">Médico</option>
+                        <option value="psicologo">Psicólogo</option>
+                        <option value="nutriologo">Nutriólogo</option>
+                        <option value="admin">Administrador Maestro</option>
+                    </select>
+                </div>
+                <div class="col-md-2 text-end">
+                    <button class="btn btn-outline-secondary w-100 shadow-sm bg-white border-0" id="btn-limpiar-filtros">
+                        <i class="fas fa-eraser me-1"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-custom table-hover">
+                    <thead>
+                        <tr>
+                            <th>Matrícula / Login</th>
+                            <th>Nombre del Médico</th>
+                            <th>Contacto</th>
+                            <th class="text-center">Estado</th>
+                            <th>Rol / Turno</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-personal">
+                        <tr><td colspan="6" class="text-center py-4">Cargando datos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCrear" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-light border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-user-plus text-secondary me-2"></i> Registrar Nuevo Personal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="form-crear">
+                        <div class="row g-3">
+                            <h6 class="text-primary fw-bold mb-0 border-bottom pb-2">1. Datos de Perfil</h6>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label fw-bold small text-muted">Nombre Completo</label>
+                                <input type="text" class="form-control" id="c-nombre" required placeholder="Ej: Dra. Ana Torres">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label fw-bold small text-muted">Profesión (Título)</label>
+                                <input type="text" class="form-control" id="c-profesion" required placeholder="Ej: Médico General...">
+                            </div>
+                            
+                            <h6 class="text-primary fw-bold mb-0 mt-4 border-bottom pb-2">2. Datos de Acceso</h6>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label fw-bold small text-muted">Matrícula / ID</label>
+                                <input type="text" class="form-control" id="c-matricula" required placeholder="Ej: MED-001">
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label fw-bold small text-muted">Usuario (Login)</label>
+                                <input type="text" class="form-control" id="c-usuario" required placeholder="Ej: ana.torres">
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label fw-bold small text-muted">Contraseña</label>
+                                <input type="text" class="form-control" id="c-password" required placeholder="*****">
+                            </div>
+                            <div class="col-md-12 mb-2">
+                                <label class="form-label fw-bold small text-muted">Correo Institucional</label>
+                                <input type="email" class="form-control" id="c-correo" placeholder="correo@utmedic.edu.mx">
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label fw-bold small text-muted">Permisos (Rol)</label>
+                                <select class="form-select" id="c-rol" required>
+                                    <option value="" disabled selected>Selecciona rol...</option>
+                                    <option value="medico">Médico</option>
+                                    <option value="psicologo">Psicólogo</option>
+                                    <option value="nutriologo">Nutriólogo</option>
+                                    <option value="ADMIN">Administrador</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label fw-bold small text-muted">Turno</label>
+                                <select class="form-select" id="c-turno" required>
+                                    <option value="Matutino" selected>Matutino</option>
+                                    <option value="Vespertino">Vespertino</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label fw-bold small text-muted">Estado Inicial</label>
+                                <select class="form-select" id="c-estado" required>
+                                    <option value="Activo" selected>Activo</option>
+                                    <option value="Inactivo">Inactivo</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-nuevo w-100 mt-2">Registrar en el Sistema</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contenedor-modales"></div>
+
+    <script src="/js/dark_mode.js"></script>
+    <script src="/js/gestion_personal_salud.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

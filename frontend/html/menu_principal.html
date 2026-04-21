@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | UTMedic</title>
+    <link rel="icon" href="/img/logo_utmedic.jpeg" type="image/jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo_utmedic.jpeg" alt="Logo UTMedic" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+            UTMedic
+        </div>
+        
+        <div class="sidebar-nav" id="sidebar-nav">
+            <a href="/menu_principal.html" class="sidebar-link active"><i class="fas fa-home"></i> Inicio</a>
+        </div>
+
+        <div class="sidebar-footer" id="sidebar-footer" style="padding: 0 15px 15px 15px;">
+            <div class="dropup w-100 mt-2">
+                <button class="btn w-100 d-flex justify-content-between align-items-center shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgba(255,255,255,0.9); border: none; padding: 12px 15px; border-radius: 12px; color: #334155; font-weight: 600;">
+                    <span><i class="fas fa-bars me-2"></i> Menú</span>
+                    <i class="fas fa-chevron-up" style="font-size: 0.8rem; opacity: 0.7;"></i>
+                </button>
+                <ul class="dropdown-menu w-100 shadow border-0 mb-2" style="border-radius: 12px; overflow: hidden;">
+                    <li>
+                        <button class="dropdown-item py-2 fw-medium d-flex align-items-center" id="btn-dark-mode">
+                            <i class="fas fa-moon me-3 text-secondary" style="width: 20px; text-align: center;"></i> 
+                            <span id="text-dark-mode">Modo Oscuro</span>
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item py-2 fw-bold text-danger d-flex align-items-center" href="/api/logout">
+                            <i class="fas fa-sign-out-alt me-3" style="width: 20px; text-align: center;"></i> Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="topbar">
+            <div class="position-relative d-none" id="contenedor-buscador-global" style="max-width: 400px; width: 100%;">
+                <form id="form-buscador-global">
+                    <div class="input-group shadow-sm" style="border-radius: 50px; overflow: hidden; background-color: var(--bs-light); border: 1px solid rgba(0,0,0,0.05); transition: all 0.3s;">
+                        <span class="input-group-text border-0 bg-transparent text-muted" style="padding-left: 20px;">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" id="buscador-global" class="form-control border-0 bg-transparent shadow-none" placeholder="Buscar paciente, fecha o motivo..." autocomplete="off" style="padding: 10px 20px 10px 10px; font-size: 0.95rem;">
+                        <button type="submit" class="btn border-0 bg-transparent text-muted pe-3" title="Presiona Enter para buscar">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="user-info ms-auto d-flex align-items-center">
+                <i class="fas fa-bell text-muted fs-4 me-3"></i>
+                
+                <div class="dropdown" style="cursor: pointer;">
+                    <div class="d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="text-end d-none d-sm-block me-3">
+                            <div class="fw-bold text-dark" id="topbar-nombre">Cargando...</div>
+                            <div class="text-muted small" id="topbar-rol">...</div>
+                        </div>
+                        <div class="user-icon" style="background-color: #30A7A6; color: white;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 12px; min-width: 200px;">
+                        <li>
+                            <a class="dropdown-item py-2 fw-medium text-secondary" href="/perfil.html">
+                                <i class="fas fa-user-circle me-2"></i> Mi Perfil
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item py-2 fw-bold text-danger" href="#" onclick="cerrarSesionApp()">
+                                <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            </div>
+
+        <div class="row g-4">
+            
+            <div class="col-xl-8 col-lg-7">
+                
+                <div class="widget welcome-widget mb-4 shadow-sm">
+                    <div class="welcome-slider">                   
+                        <img src="https://wallpaperaccess.com/full/3390090.jpg" class="welcome-slide active" alt="Fondo 1 AURORA">
+                        <img src="https://img.freepik.com/fotos-premium/paisaje-panoramico-bosque-verde-vegetacion-soleada-arboles-suelo-forestal-concepto-naturaleza-ecologia_663265-2615.jpg?w=2000" class="welcome-slide" alt="Fondo 2 BOSQUE">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" class="welcome-slide" alt="Fondo 3 BLANCO">
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/013/289/777/original/beautiful-northern-lights-animation-green-lights-aurora-borealis-in-norway-canada-finland-iceland-and-sweden-polar-weather-and-blue-starry-sky-on-a-cold-night-fantastic-motion-background-in-4k-video.jpg" class="welcome-slide" alt="Fondo 4 AURORA">
+                        <img src="https://cdn.pixabay.com/photo/2019/08/17/04/18/morning-4411421_1280.jpg" class="welcome-slide" alt="Fondo 5 PAISAJE">
+                        <img src="https://th.bing.com/th/id/R.5142eb1312f8066b47533480dea4c12b?rik=AJVvAMcqSSILSQ&pid=ImgRaw&r=0" class="welcome-slide" alt="Fondo 6 AURORA">
+                        <img src="https://cambiodemichoacan.com.mx/wp-content/uploads/2024/08/IMG_2910-scaled-1.jpg" class="welcome-slide" alt="Fondo 7 UTM">
+                    </div>
+                    
+                    <div class="welcome-overlay"></div>
+
+                    <div class="welcome-content">
+                        <h2 class="fw-bold mb-2" style="color: #1e293b;" id="saludo-nombre">Buen día...</h2>
+                        <p class="text-dark mb-4 fs-5 fw-medium">Ten un excelente día usando UTMedic para tus citas médicas.</p>
+                        
+                        <div id="welcome-action-btn"></div>
+                    </div>
+                </div>
+
+                <div id="contenido-dinamico-rol"></div>
+
+            </div>
+
+            <div class="col-xl-4 col-lg-5">
+                
+                <div class="widget d-flex flex-column">
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button class="calendar-btn" id="btn-prev-month"><i class="fas fa-chevron-left"></i></button>
+                            <span id="monthYear">Mes Año</span>
+                            <button class="calendar-btn" id="btn-next-month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="cal-day">Do</div><div class="cal-day">Lu</div><div class="cal-day">Ma</div><div class="cal-day">Mi</div><div class="cal-day">Ju</div><div class="cal-day">Vi</div><div class="cal-day">Sa</div>
+                        </div>
+                        <div class="calendar-grid" id="calendarDays">
+                        </div>
+                    </div>
+
+                    <div class="motivational-container">
+                        <div class="motivational-track" id="motivationalTrack">
+                            <div class="motivational-slide">
+                                <img src="https://cdn.inxur.com/wp-content/uploads/health-insurance-concept-2022-12-16-11-16-21-utc-scaled.jpg" alt="Motivación 1">
+                                <div class="motivational-text">"La salud es el primer paso para alcanzar tus metas universitarias."</div>
+                            </div>
+                            <div class="motivational-slide">
+                                <img src="https://images.unsplash.com/photo-1494390248081-4e521a5940db?auto=format&fit=crop&w=600&q=80" alt="Motivación 2">
+                                <div class="motivational-text">"Cuida tu cuerpo, es el único lugar que tienes para vivir."</div>
+                            </div>
+                            <div class="motivational-slide">
+                                <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=600&q=80" alt="Motivación 3">
+                                <div class="motivational-text">"Una mente sana en un cuerpo sano. ¡Sigue esforzándote!"</div>
+                            </div>
+                            <div class="motivational-slide">
+                                <img src="https://capsulainformativa.cl/wp-content/uploads/2023/10/salud_Mental.png" alt="Motivación 4">
+                                <div class="motivational-text">"Mantente relajado"</div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+
+                <div id="weather-widget-container" class="widget mt-4" style="border-radius: 24px; padding: 0; border: none; overflow: hidden; transition: background 0.5s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.04);">
+                    <div id="weather-content-modern" class="w-100 p-4" style="min-height: 300px;">
+                        <div class="d-flex align-items-center justify-content-center h-100 py-5 text-muted">
+                             <i class="fas fa-circle-notch fa-spin fs-4 me-2"></i> Cargando clima...
+                        </div>
+                    </div>
+                </div> 
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/dark_mode.js"></script>
+    <script src="/js/menu_principal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
